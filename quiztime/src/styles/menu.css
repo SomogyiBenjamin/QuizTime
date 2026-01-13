@@ -25,3 +25,28 @@ body{
     border-radius: 14px;
     user-select: none;
 }
+
+.file{
+    height: 10vh;
+    width: 20vw;
+}
+
+.fileHolder{
+    height: 10vh;
+    width: 20vw;
+    border: 2px solid ;
+    border-radius: 14px;
+    align-content: center;
+    content-visibility: hidden;
+}
+
+#text{
+    font-size: 2rem;
+    text-align: center;
+}
+
+#uploadText{
+
+    font-size: 3rem;
+
+}
