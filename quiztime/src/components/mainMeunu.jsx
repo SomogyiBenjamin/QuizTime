@@ -31,10 +31,15 @@ function MainMenu({ inMenu, setMenu }) {
     <div className="menuContainer">
       <img src="./vite.svg" alt="logo" className="logo"/>
       <br/>
+      <form>
+        <div className="file">
+          Upload File
+          <input type="file" className="file_upload" onChange={handleFileChange} accept=".csv"/>
+        </div>
+      </form>
 
-      <input type="file" className="fileHolder" onChange={handleFileChange} accept=".csv"/>
-      <span id="uploadText">Upload File</span>
       <div onClick={() => setMenu(false)} className="login">Login</div>
+
 
     </div>
   );

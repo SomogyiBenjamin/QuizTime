@@ -9,6 +9,8 @@ function MainPage(){
     const [pciked, setPicked] =useState(null)
     const [keys, setKeys] =useState([])
     const askedRef = useRef([]);
+    let shadows=["rgb(23, 92, 23)","#9c1c1c","rgb(72, 78, 21)","#6f4f0f"]
+
 
     const betolt = async (fileNameParam) =>{
         const fileName = fileNameParam || localStorage.getItem('uploadedCsv') || 'Munkafuzet1.csv';
@@ -17,8 +19,21 @@ function MainPage(){
             const text = await res.text();
             const parsed = Papa.parse(text, { header: true, dynamicTyping: true });
             if (parsed.data && parsed.data.length > 0) {
-                setRows(parsed.data);
-                setKeys(Object.keys(parsed.data[0] || {}));
+                const keysArr = Object.keys(parsed.data[0] || {});
+                setKeys(keysArr);
+                console.log(parsed.data)
+                const newData = parsed.data.map(row => {
+                    const ans = (row[keysArr[1]] || "").toString().trim().toLowerCase();
+                    if (ans === "true" || ans === "false") {
+                        return {
+                            ...row,
+                            [keysArr[1]]: ans === "true"
+                        };
+                    }
+                    return row;
+                });
+
+                setRows(newData);
             } else {
                 setRows([]);
                 setKeys([]);
@@ -26,6 +41,25 @@ function MainPage(){
         } catch (err) {
             console.error(err);
         }
+    }
+
+    const generateRandomOptions=()=>{
+        let answares=[]
+        const idx= rows.findIndex(row=>row[keys[0]]===selected[keys[0]])
+        let options=[idx]
+        while(answares.length<4){
+            let r=Math.floor(Math.random()*rows.length)
+            if(!options.includes(r)){
+                let opt=rows[r][keys[1]]
+                if(opt!=null || opt!=undefined){
+                    options.push(r)
+                    answares.push(opt.toString())
+                }
+
+            }
+        }
+        answares.sort(()=> 0.5 - Math.random())
+        return answares
     }
 
     useEffect(() => {
@@ -39,10 +73,10 @@ function MainPage(){
 
     const randomQuestion = () => {
     if (!rows || rows.length === 0) return;
-    if (askedRef.current.length >= rows.length) askedRef.current = [];
+    if (askedRef.current.length >= rows.length-1) askedRef.current = [];
 
     const remaining = rows.map((_, i) => i).filter(i => !askedRef.current.includes(i));
-    const idx = remaining[Math.floor(Math.random() * remaining.length)];
+    const idx = remaining[Math.floor(Math.random() * remaining.length-1)];
     askedRef.current.push(idx);
     setQuestion(rows[idx]);
 }
@@ -76,9 +110,10 @@ function MainPage(){
 
     setTimeout(() => {
         randomQuestion();
+        let count=0
         options.forEach((item) => { 
-            item.style.borderColor = "rgb(60, 43, 170)"
-            item.style.boxShadow="none"
+            item.style.boxShadow="0 0 10px 5px "+ shadows[count]+" inset"
+            count+=1
         });
     }, 3000)
   }
@@ -93,12 +128,7 @@ return(
         <div className="question">{selected[keys[0]]}</div>
 
         <div className="answares">
-            <div className="option" onClick={(e)=>{
-                setAnsware(e)
-            }}>True</div>
-            <div className="option" onClick={(e)=>{
-                setAnsware(e)
-            }}>False</div>
+            {drawAnswares(selected[keys[1]], setAnsware, generateRandomOptions)}
         </div>
     </div>
 
@@ -106,5 +136,45 @@ return(
 
 
 }
+
+
+function drawAnswares(answare, setAnsware, generateRandomOptions){
+     console.log(typeof(answare))
+     if(answare==true || answare==false){
+         return(
+             <>
+                 <div className="option" onClick={(e)=>{
+                    setAnsware(e)
+                 }}>True</div>
+                 <div className="option" onClick={(e)=>{
+                    setAnsware(e)
+                 }}>False</div>
+             </>
+         )
+
+
+     }
+     else{
+
+        const randomOptions=generateRandomOptions()
+         return(
+             <>
+            
+             <div className="option" onClick={(e)=>{
+                    setAnsware(e)
+                 }}>{randomOptions[0]}</div>
+                 <div className="option" onClick={(e)=>{
+                    setAnsware(e)
+                 }}>{randomOptions[1]}</div>
+                 <div className="option" onClick={(e)=>{
+                    setAnsware(e)
+                 }}>{randomOptions[2]}</div>
+                 <div className="option" onClick={(e)=>{
+                    setAnsware(e)
+                 }}>{randomOptions[3]}</div>
+             </>
+         )
+     }
+ }
 
 export default MainPage;
