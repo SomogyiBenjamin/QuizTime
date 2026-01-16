@@ -8,7 +8,7 @@ function App() {
   return (
     <>
       <Menu inMenu={inMenu} setMenu={setMenu} />
-      {!inMenu && <Main />}
+      {!inMenu && <Main setMenu={setMenu}/>}
     </>
   )
 }

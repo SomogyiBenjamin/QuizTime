@@ -2,14 +2,17 @@ import "../styles/main.css"
 import { useEffect, useState, useRef } from "react";
 import Papa from 'papaparse';
 
-function MainPage(){
+function MainPage({setMenu}){
 
     const [rows, setRows] = useState([]);
     const [selected, setQuestion] = useState([])
     const [pciked, setPicked] =useState(null)
     const [keys, setKeys] =useState([])
-    const askedRef = useRef([]);
+    let askedQuestions=useRef([])
+    const [questionCount, setCount]=useState(0)
+    const [currentOptions, setOptions]=useState([])
     let shadows=["rgb(23, 92, 23)","#9c1c1c","rgb(72, 78, 21)","#6f4f0f"]
+    const [canGenerate, setGenerate]=useState(true)
 
 
     const betolt = async (fileNameParam) =>{
@@ -21,7 +24,7 @@ function MainPage(){
             if (parsed.data && parsed.data.length > 0) {
                 const keysArr = Object.keys(parsed.data[0] || {});
                 setKeys(keysArr);
-                console.log(parsed.data)
+                //console.log(parsed.data)
                 const newData = parsed.data.map(row => {
                     const ans = (row[keysArr[1]] || "").toString().trim().toLowerCase();
                     if (ans === "true" || ans === "false") {
@@ -47,10 +50,15 @@ function MainPage(){
         let answares=[]
         const idx= rows.findIndex(row=>row[keys[0]]===selected[keys[0]])
         let options=[idx]
+        console.log(rows[idx])
+
+        const validRows=rows.filter(row => row[keys[1]] != null && row[keys[1]] !== undefined 
+                    && !options.includes(row[keys[1]]));
+        answares.push(rows[idx][keys[1]])
         while(answares.length<4){
-            let r=Math.floor(Math.random()*rows.length)
+            let r=Math.floor(Math.random()*validRows.length)
             if(!options.includes(r)){
-                let opt=rows[r][keys[1]]
+                let opt=validRows[r][keys[1]]
                 if(opt!=null || opt!=undefined){
                     options.push(r)
                     answares.push(opt.toString())
@@ -58,8 +66,10 @@ function MainPage(){
 
             }
         }
+        console.log("RandomMegold: "+answares)
+        console.log("Actual: "+selected[keys[1]])
         answares.sort(()=> 0.5 - Math.random())
-        return answares
+       return answares
     }
 
     useEffect(() => {
@@ -72,19 +82,34 @@ function MainPage(){
       }, []);
 
     const randomQuestion = () => {
-    if (!rows || rows.length === 0) return;
-    if (askedRef.current.length >= rows.length-1) askedRef.current = [];
+        if (!rows || rows.length === 0 || !keys || keys.length === 0) return;
+        
+        const validRows = rows.filter(row => row[keys[0]] != null && row[keys[0]] !== undefined);
+        setCount(validRows.length)
+        
+        if (validRows.length === 0) return;
+        console.log(validRows.length +" : "+askedQuestions.current.length)
+        if(askedQuestions.current.length!=validRows.length){
+            let randomIdx=0
+            let maxCycle=0
+            do{
+                 randomIdx= Math.floor(Math.random() * validRows.length);
+                 maxCycle+=1
+            }while(askedQuestions.current.includes(validRows[randomIdx]) || maxCycle<=100)
+            askedQuestions.current.push(validRows[randomIdx])
+            setQuestion(validRows[randomIdx]);
+        }
+        else{
+            setMenu(true)
+            return;
+        }
+    }
 
-    const remaining = rows.map((_, i) => i).filter(i => !askedRef.current.includes(i));
-    const idx = remaining[Math.floor(Math.random() * remaining.length-1)];
-    askedRef.current.push(idx);
-    setQuestion(rows[idx]);
-}
-
-  useEffect(()=>{
-
-    randomQuestion()
-  },[rows])
+  useEffect(() => {
+    if (rows.length > 0 && keys.length > 0) {
+        randomQuestion();
+    }
+}, [rows, keys])
 
   const setAnsware = async (e)=>{
     if(e.target.innerHTML=="True") setPicked(true)
@@ -94,10 +119,9 @@ function MainPage(){
     let options=document.querySelectorAll(".option")
 
     options.forEach((item)=>{
-        console.log(item.innerHTML)
+
         selected[keys[1]]=selected[keys[1]].toString().toLowerCase()
-        console.log(typeof(selected[keys[1]]))
-        console.log(typeof(item.innerHTML))
+
         if (item.innerHTML.toLocaleLowerCase()==selected[keys[1]].trimEnd()){
             item.style.borderColor="Green"
             item.style.boxShadow="-5px 11px 23px #12e22b"
@@ -114,6 +138,7 @@ function MainPage(){
         options.forEach((item) => { 
             item.style.boxShadow="0 0 10px 5px "+ shadows[count]+" inset"
             count+=1
+            setGenerate(true)
         });
     }, 3000)
   }
@@ -124,11 +149,11 @@ if (!selected || keys.length === 0) {
 return(
 
     <div className="container">    
-        <div className="counter">{askedRef.current.length}/{rows.length}</div>
+        <div className="counter">{askedQuestions.current.length}/{questionCount}</div>
         <div className="question">{selected[keys[0]]}</div>
 
         <div className="answares">
-            {drawAnswares(selected[keys[1]], setAnsware, generateRandomOptions)}
+            {drawAnswares(selected[keys[1]], setAnsware, generateRandomOptions, canGenerate, setGenerate, currentOptions, setOptions)}
         </div>
     </div>
 
@@ -138,8 +163,12 @@ return(
 }
 
 
-function drawAnswares(answare, setAnsware, generateRandomOptions){
-     console.log(typeof(answare))
+function drawAnswares(answare, setAnsware, generateRandomOptions, canGenerate,setGenerate, currentOptions, setOptions){
+
+     if(String(answare).trim().toLowerCase()==="true" || String(answare).trim().toLowerCase()==="false"){
+        answare=String(answare).trim().toLowerCase()=="true"
+     } 
+     if (answare===undefined) return
      if(answare==true || answare==false){
          return(
              <>
@@ -155,23 +184,25 @@ function drawAnswares(answare, setAnsware, generateRandomOptions){
 
      }
      else{
-
-        const randomOptions=generateRandomOptions()
+        if(canGenerate) {
+            setOptions(generateRandomOptions())
+            setGenerate(false)
+        }
          return(
              <>
             
              <div className="option" onClick={(e)=>{
                     setAnsware(e)
-                 }}>{randomOptions[0]}</div>
+                 }}>{currentOptions[0]}</div>
                  <div className="option" onClick={(e)=>{
                     setAnsware(e)
-                 }}>{randomOptions[1]}</div>
+                 }}>{currentOptions[1]}</div>
                  <div className="option" onClick={(e)=>{
                     setAnsware(e)
-                 }}>{randomOptions[2]}</div>
+                 }}>{currentOptions[2]}</div>
                  <div className="option" onClick={(e)=>{
                     setAnsware(e)
-                 }}>{randomOptions[3]}</div>
+                 }}>{currentOptions[3]}</div>
              </>
          )
      }

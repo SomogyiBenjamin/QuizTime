@@ -49,7 +49,10 @@ body{
     border-radius: 14px;
     user-select: none;
     margin-bottom: 20px;
-    
+    text-transform: lowercase;
+}
+.option::first-letter{
+    text-transform: capitalize;
 }
 
 .option:nth-child(1){

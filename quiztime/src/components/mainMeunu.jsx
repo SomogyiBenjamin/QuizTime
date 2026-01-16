@@ -4,6 +4,8 @@ import MainPage from "./mainPage";
 import "../styles/menu.css"
 
 function MainMenu({ inMenu, setMenu }) {
+  const [fileName,setFile]=useState("File not yet uploaded")
+
   if (!inMenu) return null;
 
   async function handleFileChange(e) {
@@ -11,6 +13,7 @@ function MainMenu({ inMenu, setMenu }) {
     if (!file) return;
     const form = new FormData();
     form.append("file", file);
+   
     try {
       const res = await fetch("http://localhost:4000/upload", {
         method: "POST",
@@ -18,7 +21,7 @@ function MainMenu({ inMenu, setMenu }) {
       });
       if (!res.ok) throw new Error("Upload failed");
       const data = await res.json();
-
+      setFile(data.filename)
       localStorage.setItem("uploadedCsv", data.filename);
       window.dispatchEvent(new CustomEvent("uploadedFile", { detail: data.filename }));
       console.log("Uploaded", data.filename);
@@ -29,16 +32,21 @@ function MainMenu({ inMenu, setMenu }) {
 
   return (
     <div className="menuContainer">
-      <img src="./vite.svg" alt="logo" className="logo"/>
+      <img src="./QuizTimeLogo.PNG" alt="logo" className="logo"/>
       <br/>
-      <form>
-        <div className="file">
-          Upload File
-          <input type="file" className="file_upload" onChange={handleFileChange} accept=".csv"/>
-        </div>
-      </form>
+      <div className="form">
+        <form>
+            <div className="file">
+              <span id="uploadText">Upload File</span><br/>
+              <img src="./upload.png" alt="" id="upload"/>
+              <span id="fileName">{fileName}</span>
+              <input type="file" className="file_upload" onChange={handleFileChange} accept=".csv"/>
+            </div>
+        </form>
 
-      <div onClick={() => setMenu(false)} className="login">Login</div>
+        <div onClick={() => setMenu(false)} className="login">Login</div>
+      </div>
+      
 
 
     </div>
