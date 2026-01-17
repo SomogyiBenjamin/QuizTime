@@ -1,15 +1,42 @@
+:root{
+    --mainColor: #EEA727;
+    --textShadow: #352507;
+    
+}
+
+@keyframes fadeOut{
+    0%{
+        opacity: 100%;
+
+    }
+    50%{
+        opacity: 0%;
+
+    }
+    100%{
+        opacity: 100%;
+
+    }
+}
+
+
+
+
 body{
 
     margin: 0px;
     padding: 0px;
     display: flex;
     background-color: rgb(2, 2, 34);
-    color: rgb(245, 206, 13);
+    color: var(--mainColor);
     font-family: "Lalezar", sans-serif;
     font-weight: 400;
     font-style: normal;
+    text-shadow: 3.5px 3.5px var(--textShadow);
 
 }
+
+
 
 .container{
 
@@ -50,10 +77,13 @@ body{
     user-select: none;
     margin-bottom: 20px;
     text-transform: lowercase;
+
+    transition: box-shadow 0.3s ease-in-out;
 }
 .option::first-letter{
     text-transform: capitalize;
 }
+
 
 .option:nth-child(1){
     color: rgb(35, 25, 97);
@@ -87,11 +117,52 @@ body{
 .question{
 
     margin: auto;
-    width: fit-content;
-    max-width: 30vw;
-    text-align: justify;
+    width: 45vw;
+    text-align: center;
     font-size: 2rem;
-    height: fit-content;
+    height: 15vh;
     padding-bottom: 5px;
-    border-bottom: 1px solid rgb(191, 126, 6);
+    border-bottom: 2px solid rgb(29, 14, 158);
+    background-color: rgba(37, 5, 79, 0.697);
+    border-radius: 14px;
+    box-shadow: 0px 15px 20px 5px rgb(20, 1, 73);
+    vertical-align: middle;
+    align-content: center;
+
+}
+
+.fadeOut{
+    animation: fadeOut 2s ease-in-out;
+    animation-delay: 2s;
+}
+
+
+.topHud{
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    width: 100vw;
+}
+
+.exitButton{
+    border: 1px solid var(--mainColor);
+    border-radius: 14px;
+    width: 5vw;
+    height: 40px;
+    font-size: 2rem;
+    user-select: none;
+    text-align: center;
+    float: right;
+    align-items: end;
+
+}
+
+.counter{
+
+    font-size: 2rem;
+    border-bottom: 1px solid var(--mainColor);
+    border-right: 1px solid var(--mainColor);
+    border-bottom-right-radius: 14px;
+    padding: 10px;
+    user-select: none;
 }

@@ -117,8 +117,8 @@ function MainPage({setMenu}){
     else setPicked(e.target.innerHTML)
 
     let options=document.querySelectorAll(".option")
-
-    options.forEach((item)=>{
+    setTimeout(() => {
+        options.forEach((item)=>{
 
         selected[keys[1]]=selected[keys[1]].toString().toLowerCase()
 
@@ -132,6 +132,9 @@ function MainPage({setMenu}){
         }
     })
 
+    }, 500);
+    
+
     setTimeout(() => {
         randomQuestion();
         let count=0
@@ -141,6 +144,11 @@ function MainPage({setMenu}){
             setGenerate(true)
         });
     }, 3000)
+    let question=document.querySelector(".Questiontext")
+    question.classList.add("fadeOut")
+    setTimeout(() => {
+        question.classList.remove("fadeOut")
+    }, 4000);
   }
 if (!selected || keys.length === 0) {
     return <div className="container">Betöltés...</div>;
@@ -148,13 +156,20 @@ if (!selected || keys.length === 0) {
 
 return(
 
-    <div className="container">    
-        <div className="counter">{askedQuestions.current.length}/{questionCount}</div>
-        <div className="question">{selected[keys[0]]}</div>
+    <div className="container">
+        <div className="topHud">
+            <div className="counter">{askedQuestions.current.length-1}/{questionCount}</div>
+            <div className="exitButton" onClick={()=>setMenu(true)}>Exit</div>
+        </div>
+
+        <div className="question"><span className="Questiontext">{selected[keys[0]]}</span></div>
 
         <div className="answares">
             {drawAnswares(selected[keys[1]], setAnsware, generateRandomOptions, canGenerate, setGenerate, currentOptions, setOptions)}
         </div>
+
+
+
     </div>
 
 )
