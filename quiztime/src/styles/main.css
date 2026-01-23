@@ -1,8 +1,4 @@
-:root{
-    --mainColor: #EEA727;
-    --textShadow: #352507;
-    
-}
+
 
 @keyframes fadeOut{
     0%{
@@ -22,21 +18,6 @@
 
 
 
-body{
-
-    margin: 0px;
-    padding: 0px;
-    display: flex;
-    background-color: rgb(2, 2, 34);
-    color: var(--mainColor);
-    font-family: "Lalezar", sans-serif;
-    font-weight: 400;
-    font-style: normal;
-    text-shadow: 3.5px 3.5px var(--textShadow);
-
-}
-
-
 
 .container{
 
@@ -44,6 +25,11 @@ body{
     flex-direction: column;
     width: 100vw;
     height: 100vh;
+
+
+    margin: 0px;
+    padding: 0px;
+
     
 }
 
@@ -72,7 +58,9 @@ body{
 
     text-align: center;
     align-content: center;
-    font-size: 5rem;
+    font-size: 3cqi;
+    line-height: 90%;
+    overflow: hidden;
     border-radius: 14px;
     user-select: none;
     margin-bottom: 20px;

@@ -1,0 +1,48 @@
+:root{
+    --borderColor :  rgb(29, 21, 66);
+}
+
+
+@keyframes borderAnim{
+    from{
+        border-color: white;
+        
+    }
+    to{
+        border-color: var(--borderColor);
+        box-shadow: var(--borderColor);
+    }
+}
+
+.modeContainer{
+    display: flex;
+    flex-direction: row;
+    width: 100vw;
+    height: 100vh;
+    flex-wrap: wrap;
+}
+
+.mode{
+    width: 49vw;
+    height: 99vh;
+    float: left;
+    align-content: center;
+    padding: 0px;
+    display: flex;
+}
+
+.mode img{
+    width: 75%;
+    margin: auto;
+    align-self: center;
+    border-radius: 14px;
+}
+
+.mode img:hover{
+    border: 2px solid white;
+    border-radius: 14px;
+    box-shadow: 2px 2px 20px ;
+    border-width: 100%;
+    animation: borderAnim 2s alternate infinite;
+}
+

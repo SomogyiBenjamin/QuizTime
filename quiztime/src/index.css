@@ -66,3 +66,49 @@ button:focus-visible {
     background-color: #f9f9f9;
   }
 }
+*/
+:root{
+    --mainColor: #EEA727;
+    --textShadow: #352507;
+    
+}
+
+
+body{
+
+    margin: 0px;
+
+
+    background-color: rgb(2, 2, 34);
+    background-image: url(../../public/bg.png);
+    background-size: 1000px;
+    background-repeat:repeat;
+    background-blend-mode: multiply;
+
+
+    color: var(--mainColor);
+    font-family: "Lalezar", sans-serif;
+    font-weight: 400;
+    font-style: normal;
+    text-shadow: 3.5px 3.5px var(--textShadow);
+    color: var(--mainColor);
+
+    overflow: hidden;
+}
+
+h1{
+  font-style: normal;
+  font-size: 3rem;
+  margin: 0px;
+  text-align: center;
+}
+
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); } /* Starts transparent and slightly lower */
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.fade-in {
+  animation: fadeIn 1s ease-out forwards;
+}

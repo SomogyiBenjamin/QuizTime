@@ -6,6 +6,7 @@ function MainPage({setMenu}){
 
     const [rows, setRows] = useState([]);
     const [selected, setQuestion] = useState([])
+    const [showQuestion, setShowQuestion]=useState([])
     const [pciked, setPicked] =useState(null)
     const [keys, setKeys] =useState([])
     let askedQuestions=useRef([])
@@ -46,20 +47,22 @@ function MainPage({setMenu}){
         }
     }
 
-    const generateRandomOptions=()=>{
+    const generateRandomOptions= async (question, answare)=>{
         let answares=[]
-        const idx= rows.findIndex(row=>row[keys[0]]===selected[keys[0]])
+        const idx= rows.findIndex(row=>row[keys[0]]===question)
         let options=[idx]
         console.log(rows[idx])
 
         const validRows=rows.filter(row => row[keys[1]] != null && row[keys[1]] !== undefined 
-                    && !options.includes(row[keys[1]]));
-        answares.push(rows[idx][keys[1]])
-        while(answares.length<4){
+                    && String(row[keys[1]]).toLowerCase()!=answare);
+        answares.push(String(rows[idx][keys[1]]).toLowerCase())
+        let cycle=0;
+        while(answares.length<4 && cycle<=100){
+            cycle+=1
             let r=Math.floor(Math.random()*validRows.length)
-            if(!options.includes(r)){
+            if(!answares.includes(String(validRows[r][keys[1]]).toLowerCase())){
                 let opt=validRows[r][keys[1]]
-                if(opt!=null || opt!=undefined){
+                if(opt!=null && opt!=undefined){
                     options.push(r)
                     answares.push(opt.toString())
                 }
@@ -67,10 +70,37 @@ function MainPage({setMenu}){
             }
         }
         console.log("RandomMegold: "+answares)
-        console.log("Actual: "+selected[keys[1]])
+        console.log("Actual: "+answare)
         answares.sort(()=> 0.5 - Math.random())
+
+
+
+        //Gemini Integráció
+
+        try {
+        const response = await fetch('http://localhost:4000/chat', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ 
+            question: `Generálj 3 nagyon rövid random hibás választ erre a kérdésre, úgy hogy maradj a témánál, a kérdést ne ismételd meg. Csak a válaszokat írd le, egysorban, számozás és bármi egyéb jelölés nélkül, pontosvesszővel elválasztva. Legyen a válasz hasonló az eredeti megoldáshoz, de ne legyen ugyan az és ne is ísmételd meg a válaszokat. A válaszok legyenek megtévesztőek, hogy elgondolkodtasson a megoldáson. Ha az eredeti válasz csak: 'Igaz' vagy 'Hamis', akkor találj ki válaszokat, hogy miért az ellenkezője. Ne legyen egyszerű. A kérdés: ${question}, a Válasz: ${answare}` 
+            }),
+        });
+                    
+            const data = await response.json();
+            console.log(data.answer);
+            console.log(typeof(data.answer))
+            let options=data.answer.split(';')
+            console.log(options)
+            return options
+            } catch (error) {
+            console.error("Error:", error);
+            console.log("Oops, something went wrong!");
+        } finally {
+            }
+
+
        return answares
-    }
+    };
 
     useEffect(() => {
         betolt();
@@ -81,7 +111,7 @@ function MainPage({setMenu}){
         return () => window.removeEventListener('uploadedFile', handler);
       }, []);
 
-    const randomQuestion = () => {
+    const randomQuestion = async () => {
         if (!rows || rows.length === 0 || !keys || keys.length === 0) return;
         
         const validRows = rows.filter(row => row[keys[0]] != null && row[keys[0]] !== undefined);
@@ -96,12 +126,54 @@ function MainPage({setMenu}){
                  randomIdx= Math.floor(Math.random() * validRows.length);
                  maxCycle+=1
             }while(askedQuestions.current.includes(validRows[randomIdx]) || maxCycle<=100)
+
             askedQuestions.current.push(validRows[randomIdx])
-            setQuestion(validRows[randomIdx]);
+
+           if((selected[keys[0]]===null || selected[keys[0]]===undefined || selected[keys[0]]==="")){
+                setQuestion(validRows[randomIdx])
+           } 
+           else{
+                setTimeout(()=>{
+                    setQuestion(validRows[randomIdx])
+                },3000)
+           }
+
+
+            let answare=validRows[randomIdx][keys[1]]
+            if(String(answare).trim().toLowerCase()==="true" || String(answare).trim().toLowerCase()==="false"){
+                answare=String(answare).trim().toLowerCase()=="true"
+            } 
+            if(answare===true || answare===false){
+               // console.warn("Gagyi megoldás xd")
+                
+            }
+            else{
+                if(questionCount!=0){
+                    let opt=await generateRandomOptions(validRows[randomIdx][keys[0]], validRows[randomIdx][keys[1]])
+                    setTimeout(()=>{
+                        opt.push(validRows[randomIdx][keys[1]])
+                        setOptions(opt)
+                    },3000)
+                }
+                else{
+
+                    let opt=await generateRandomOptions(validRows[randomIdx][keys[0]], validRows[randomIdx][keys[1]])
+                    opt.push(validRows[randomIdx][keys[1]])
+                    setOptions(opt)
+
+                }
+
+                
+
+            }
+            
         }
         else{
-            setMenu(true)
-            return;
+            setTimeout(()=>{
+                setMenu(true)
+                return;
+            },3000)
+
         }
     }
 
@@ -134,9 +206,8 @@ function MainPage({setMenu}){
 
     }, 500);
     
-
+    randomQuestion();
     setTimeout(() => {
-        randomQuestion();
         let count=0
         options.forEach((item) => { 
             item.style.boxShadow="0 0 10px 5px "+ shadows[count]+" inset"
@@ -145,9 +216,13 @@ function MainPage({setMenu}){
         });
     }, 3000)
     let question=document.querySelector(".Questiontext")
+    let optionsFade=document.querySelectorAll(".option")
     question.classList.add("fadeOut")
+
+    optionsFade.forEach(item=>item.classList.add("fadeOut"))
     setTimeout(() => {
         question.classList.remove("fadeOut")
+        optionsFade.forEach(item=>item.classList.remove("fadeOut"))
     }, 4000);
   }
 if (!selected || keys.length === 0) {
@@ -156,7 +231,7 @@ if (!selected || keys.length === 0) {
 
 return(
 
-    <div className="container">
+    <div className="container fade-in">
         <div className="topHud">
             <div className="counter">{askedQuestions.current.length-1}/{questionCount}</div>
             <div className="exitButton" onClick={()=>setMenu(true)}>Exit</div>
@@ -165,7 +240,7 @@ return(
         <div className="question"><span className="Questiontext">{selected[keys[0]]}</span></div>
 
         <div className="answares">
-            {drawAnswares(selected[keys[1]], setAnsware, generateRandomOptions, canGenerate, setGenerate, currentOptions, setOptions)}
+            {drawAnswares(selected[keys[1]], setAnsware, currentOptions)}
         </div>
 
 
@@ -178,7 +253,7 @@ return(
 }
 
 
-function drawAnswares(answare, setAnsware, generateRandomOptions, canGenerate,setGenerate, currentOptions, setOptions){
+function drawAnswares(answare, setAnsware, currentOptions){
 
      if(String(answare).trim().toLowerCase()==="true" || String(answare).trim().toLowerCase()==="false"){
         answare=String(answare).trim().toLowerCase()=="true"
@@ -199,10 +274,10 @@ function drawAnswares(answare, setAnsware, generateRandomOptions, canGenerate,se
 
      }
      else{
-        if(canGenerate) {
+        /*if(canGenerate) {
             setOptions(generateRandomOptions())
             setGenerate(false)
-        }
+        }*/
          return(
              <>
             

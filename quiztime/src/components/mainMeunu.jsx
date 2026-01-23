@@ -3,7 +3,7 @@ import { useEffect, useState, useRef } from "react";
 import MainPage from "./mainPage";
 import "../styles/menu.css"
 
-function MainMenu({ inMenu, setMenu }) {
+function MainMenu({ inMenu, setMenu, mode, setMode }) {
   const [fileName,setFile]=useState("File not yet uploaded")
 
   if (!inMenu) return null;
@@ -31,7 +31,7 @@ function MainMenu({ inMenu, setMenu }) {
   }
 
   return (
-    <div className="menuContainer">
+    <div className="menuContainer fade-in">
       <img src="./QuizTimeLogo.PNG" alt="logo" className="logo"/>
       <br/>
       <div className="form">
@@ -44,7 +44,10 @@ function MainMenu({ inMenu, setMenu }) {
             </div>
         </form>
 
-        <div onClick={() => setMenu(false)} className="login">Login</div>
+        <div onClick={() => {
+          setMode(true)
+          setMenu(false)
+        }} className="login">Login</div>
       </div>
       
 
