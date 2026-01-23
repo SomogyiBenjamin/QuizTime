@@ -45,7 +45,7 @@ function MainPage({setMenu}){
         } catch (err) {
             console.error(err);
         }
-    }
+    };
 
     const generateRandomOptions= async (question, answare)=>{
         let answares=[]
@@ -175,13 +175,13 @@ function MainPage({setMenu}){
             },3000)
 
         }
-    }
+    };
 
   useEffect(() => {
     if (rows.length > 0 && keys.length > 0) {
         randomQuestion();
     }
-}, [rows, keys])
+}, [rows, keys]);
 
   const setAnsware = async (e)=>{
     if(e.target.innerHTML=="True") setPicked(true)
@@ -189,6 +189,7 @@ function MainPage({setMenu}){
     else setPicked(e.target.innerHTML)
 
     let options=document.querySelectorAll(".option")
+    let answ=selected[keys[1]]
     setTimeout(() => {
         options.forEach((item)=>{
 
@@ -202,10 +203,12 @@ function MainPage({setMenu}){
             item.style.borderColor="Red"
             item.style.boxShadow="-5px 11px 23px #c44040"
         }
+
+
     })
 
     }, 500);
-    
+    addToHistory(pciked==answ, selected, keys)
     randomQuestion();
     setTimeout(() => {
         let count=0
@@ -224,10 +227,11 @@ function MainPage({setMenu}){
         question.classList.remove("fadeOut")
         optionsFade.forEach(item=>item.classList.remove("fadeOut"))
     }, 4000);
-  }
-if (!selected || keys.length === 0) {
-    return <div className="container">Betöltés...</div>;
-}
+  };
+
+    if (!selected || keys.length === 0) {
+        return <div className="container">Betöltés...</div>;
+    }
 
 return(
 
@@ -237,11 +241,24 @@ return(
             <div className="exitButton" onClick={()=>setMenu(true)}>Exit</div>
         </div>
 
-        <div className="question"><span className="Questiontext">{selected[keys[0]]}</span></div>
+        <div className="mainPart">
+
+        <div className="questionHistory">
+            <h2>Question History</h2>
+            <div className="historyItems"></div>
+        </div>
+
+        <div className="interactPart">
+            <div className="question"><span className="Questiontext">{selected[keys[0]]}</span></div>
 
         <div className="answares">
             {drawAnswares(selected[keys[1]], setAnsware, currentOptions)}
         </div>
+        </div>
+        
+
+        </div>
+        
 
 
 
@@ -251,6 +268,8 @@ return(
 
 
 }
+
+
 
 
 function drawAnswares(answare, setAnsware, currentOptions){
@@ -296,6 +315,25 @@ function drawAnswares(answare, setAnsware, currentOptions){
              </>
          )
      }
+ };
+
+
+
+ function addToHistory(correct, selected, keys){
+    let historyElement=document.createElement("div")
+    let history=document.querySelector(".historyItems")
+
+    historyElement.classList.add("historyElement")
+    if(correct){
+        historyElement.classList.add("correct")
+    }
+    else{
+        historyElement.classList.add("incorrect")
+    }
+    historyElement.innerText=selected[keys[0]]
+    historyElement.classList.add("fadeLeft")
+    history.prepend(historyElement)
+
  }
 
 export default MainPage;

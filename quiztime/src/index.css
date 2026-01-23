@@ -68,9 +68,11 @@ button:focus-visible {
 }
 */
 :root{
+
     --mainColor: #EEA727;
+    --borderColor : rgb(29, 21, 66);
     --textShadow: #352507;
-    
+    --questionColor: rgba(37, 5, 79, 0.697);
 }
 
 
@@ -105,7 +107,7 @@ h1{
 
 
 @keyframes fadeIn {
-  from { opacity: 0; transform: translateY(10px); } /* Starts transparent and slightly lower */
+  from { opacity: 0; transform: translateY(10px); }
   to { opacity: 1; transform: translateY(0); }
 }
 
