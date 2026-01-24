@@ -21,8 +21,9 @@ function modeSelect({setStudyMode, setMode}){
                    <img src={studyMode} alt="" />
                 </div>
 
-                <div className="mode">
+                <div className="mode WiP">
                     <img src={adventureMode} alt="" onClick={setStudyMode(false)}/>
+                    <span>This mode is not yet available</span>
                 </div>
             </div>
 

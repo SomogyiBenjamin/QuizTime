@@ -1,20 +1,21 @@
 import "../styles/main.css"
 import { useEffect, useState, useRef } from "react";
 import Papa from 'papaparse';
+import foldButton from "../../public/foldButton.png"
 
 function MainPage({setMenu}){
 
     const [rows, setRows] = useState([]);
     const [selected, setQuestion] = useState([])
     const [showQuestion, setShowQuestion]=useState([])
-    const [pciked, setPicked] =useState(null)
     const [keys, setKeys] =useState([])
     let askedQuestions=useRef([])
     const [questionCount, setCount]=useState(0)
     const [currentOptions, setOptions]=useState([])
     let shadows=["rgb(23, 92, 23)","#9c1c1c","rgb(72, 78, 21)","#6f4f0f"]
     const [canGenerate, setGenerate]=useState(true)
-
+    const [canClick, setClick]=useState(true)
+    const [corrects, updateCorrect]=useState(0)
 
     const betolt = async (fileNameParam) =>{
         const fileName = fileNameParam || localStorage.getItem('uploadedCsv') || 'Munkafuzet1.csv';
@@ -42,6 +43,7 @@ function MainPage({setMenu}){
                 setRows([]);
                 setKeys([]);
             }
+            askedQuestions.current=[]
         } catch (err) {
             console.error(err);
         }
@@ -82,7 +84,7 @@ function MainPage({setMenu}){
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({ 
-            question: `Generálj 3 nagyon rövid random hibás választ erre a kérdésre, úgy hogy maradj a témánál, a kérdést ne ismételd meg. Csak a válaszokat írd le, egysorban, számozás és bármi egyéb jelölés nélkül, pontosvesszővel elválasztva. Legyen a válasz hasonló az eredeti megoldáshoz, de ne legyen ugyan az és ne is ísmételd meg a válaszokat. A válaszok legyenek megtévesztőek, hogy elgondolkodtasson a megoldáson. Ha az eredeti válasz csak: 'Igaz' vagy 'Hamis', akkor találj ki válaszokat, hogy miért az ellenkezője. Ne legyen egyszerű. A kérdés: ${question}, a Válasz: ${answare}` 
+            question: `Generálj 3 nagyon rövid random hibás választ erre a kérdésre, úgy hogy maradj a témánál, a kérdést ne ismételd meg. Csak a válaszokat írd le, egysorban, számozás és bármi egyéb jelölés nélkül, pontosvesszővel elválasztva. Legyen a válasz hasonló az eredeti megoldáshoz, de ne legyen ugyan az és ne is ísmételd meg a válaszokat. A válaszok legyenek megtévesztőek, hogy elgondolkodtasson a megoldáson. Ha az eredeti válasz csak: 'Igaz' vagy 'Hamis', akkor találj ki válaszokat, hogy miért az ellenkezője. Ne legyen egyszerű. Maximum 5 szóban add meg a válaszokat. A kérdés: ${question}, a Válasz: ${answare}` 
             }),
         });
                     
@@ -131,10 +133,12 @@ function MainPage({setMenu}){
 
            if((selected[keys[0]]===null || selected[keys[0]]===undefined || selected[keys[0]]==="")){
                 setQuestion(validRows[randomIdx])
+                setClick(true)
            } 
            else{
                 setTimeout(()=>{
                     setQuestion(validRows[randomIdx])
+                    setClick(true)
                 },3000)
            }
 
@@ -179,54 +183,65 @@ function MainPage({setMenu}){
 
   useEffect(() => {
     if (rows.length > 0 && keys.length > 0) {
-        randomQuestion();
+        askedQuestions.current=[]
+        if (askedQuestions.current.length === 0) {
+            console.log(askedQuestions.current)
+            randomQuestion();
+        }
     }
 }, [rows, keys]);
 
   const setAnsware = async (e)=>{
-    if(e.target.innerHTML=="True") setPicked(true)
-    else if (e.target.innerHTML=="False") setPicked(false)
-    else setPicked(e.target.innerHTML)
 
-    let options=document.querySelectorAll(".option")
-    let answ=selected[keys[1]]
-    setTimeout(() => {
-        options.forEach((item)=>{
+    if(canClick){
+        setClick(false)
+        let options=document.querySelectorAll(".option")
+        let answ=selected[keys[1]]
+        setTimeout(() => {
+            options.forEach((item)=>{
 
-        selected[keys[1]]=selected[keys[1]].toString().toLowerCase()
+            selected[keys[1]]=selected[keys[1]].toString().toLowerCase()
 
-        if (item.innerHTML.toLocaleLowerCase()==selected[keys[1]].trimEnd()){
-            item.style.borderColor="Green"
-            item.style.boxShadow="-5px 11px 23px #12e22b"
-        }
-        else{
-            item.style.borderColor="Red"
-            item.style.boxShadow="-5px 11px 23px #c44040"
-        }
+            if (item.innerHTML.toLocaleLowerCase()==selected[keys[1]].trimEnd()){
+                item.style.borderColor="Green"
+                item.style.boxShadow="-5px 11px 23px #12e22b"
+            }
+            else{
+                item.style.borderColor="Red"
+                item.style.boxShadow="-5px 11px 23px #c44040"
+            }
 
 
-    })
+        })
 
-    }, 500);
-    addToHistory(pciked==answ, selected, keys)
-    randomQuestion();
-    setTimeout(() => {
-        let count=0
-        options.forEach((item) => { 
-            item.style.boxShadow="0 0 10px 5px "+ shadows[count]+" inset"
-            count+=1
-            setGenerate(true)
-        });
-    }, 3000)
-    let question=document.querySelector(".Questiontext")
-    let optionsFade=document.querySelectorAll(".option")
-    question.classList.add("fadeOut")
+        }, 500);
+        let localPicked=String(e.target.innerText).toLowerCase()
 
-    optionsFade.forEach(item=>item.classList.add("fadeOut"))
-    setTimeout(() => {
-        question.classList.remove("fadeOut")
-        optionsFade.forEach(item=>item.classList.remove("fadeOut"))
-    }, 4000);
+        if(localPicked=="true") localPicked=true
+        else if(localPicked=="false") localPicked=false
+        else answ=String(answ).toLowerCase()
+
+        addToHistory(localPicked==answ, selected, keys, updateCorrect, corrects)
+        randomQuestion();
+        setTimeout(() => {
+            let count=0
+            options.forEach((item) => { 
+                item.style.boxShadow="0 0 10px 5px "+ shadows[count]+" inset"
+                count+=1
+                setGenerate(true)
+            });
+        }, 3000)
+        let question=document.querySelector(".Questiontext")
+        let optionsFade=document.querySelectorAll(".option")
+        question.classList.add("fadeOut")
+
+        optionsFade.forEach(item=>item.classList.add("fadeOut"))
+        setTimeout(() => {
+            question.classList.remove("fadeOut")
+            optionsFade.forEach(item=>item.classList.remove("fadeOut"))
+        }, 4000);
+    }
+
   };
 
     if (!selected || keys.length === 0) {
@@ -244,9 +259,33 @@ return(
         <div className="mainPart">
 
         <div className="questionHistory">
-            <h2>Question History</h2>
+            <div>
+                <span id="History">Question History</span>
+                <span id="score">{Math.floor((corrects/(askedQuestions.current.length-1))*100) || 0} %</span>
+            </div>
             <div className="historyItems"></div>
         </div>
+
+        {/*<img src={foldButton} alt="" className="foldButton" onClick={(e)=>{
+                    let qH=document.querySelector(".questionHistory")
+                    console.log(qH.style)
+                    qH.style.left=(-25)+"%"
+                    e.target.style.left=-19+"%"
+                    let rotation=e.target.style.rotate
+                    console.log(e.target.style)
+                    console.log(typeof(rotation))
+                    console.log(rotation)
+                    switch(rotation){
+                        case "180deg":
+                            e.target.style.rotate=360+"deg"
+                            break;
+                        
+                        case "360deg":
+                            e.target.style.rotate=180+"deg"
+                            break
+                        }
+                    }
+                }/> */}
 
         <div className="interactPart">
             <div className="question"><span className="Questiontext">{selected[keys[0]]}</span></div>
@@ -319,13 +358,14 @@ function drawAnswares(answare, setAnsware, currentOptions){
 
 
 
- function addToHistory(correct, selected, keys){
+ function addToHistory(correct, selected, keys, updateCorrect, corrects){
     let historyElement=document.createElement("div")
     let history=document.querySelector(".historyItems")
 
     historyElement.classList.add("historyElement")
     if(correct){
         historyElement.classList.add("correct")
+        updateCorrect((corrects+1))
     }
     else{
         historyElement.classList.add("incorrect")

@@ -114,3 +114,26 @@ h1{
 .fade-in {
   animation: fadeIn 1s ease-out forwards;
 }
+
+.WiP span{
+  visibility: hidden;
+  display: flex;
+  align-self: center;
+
+}
+
+.WiP:hover span{
+  visibility: visible;
+  background-color: rgb(16, 15, 15);
+  z-index: 100;
+  position: relative;
+  left: -50%;
+  font-size: 2rem;
+  text-align: center;
+  border-radius: 14px;
+  user-select: none;
+}
+
+.WiP:hover img{
+  opacity: 30%;
+}
