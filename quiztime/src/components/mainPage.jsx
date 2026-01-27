@@ -2,7 +2,7 @@ import "../styles/main.css"
 import { useEffect, useState, useRef } from "react";
 import Papa from 'papaparse';
 import foldButton from "../../public/foldButton.png"
-
+import {LoadFile} from "../Functions/Utils.js"
 function MainPage({setMenu}){
 
     const [rows, setRows] = useState([]);
@@ -17,37 +17,6 @@ function MainPage({setMenu}){
     const [canClick, setClick]=useState(true)
     const [corrects, updateCorrect]=useState(0)
 
-    const betolt = async (fileNameParam) =>{
-        const fileName = fileNameParam || localStorage.getItem('uploadedCsv') || 'Munkafuzet1.csv';
-        try {
-            const res = await fetch(`./files/${fileName}`);
-            const text = await res.text();
-            const parsed = Papa.parse(text, { header: true, dynamicTyping: true });
-            if (parsed.data && parsed.data.length > 0) {
-                const keysArr = Object.keys(parsed.data[0] || {});
-                setKeys(keysArr);
-                //console.log(parsed.data)
-                const newData = parsed.data.map(row => {
-                    const ans = (row[keysArr[1]] || "").toString().trim().toLowerCase();
-                    if (ans === "true" || ans === "false") {
-                        return {
-                            ...row,
-                            [keysArr[1]]: ans === "true"
-                        };
-                    }
-                    return row;
-                });
-
-                setRows(newData);
-            } else {
-                setRows([]);
-                setKeys([]);
-            }
-            askedQuestions.current=[]
-        } catch (err) {
-            console.error(err);
-        }
-    };
 
     const generateRandomOptions= async (question, answare)=>{
         let answares=[]
@@ -104,8 +73,24 @@ function MainPage({setMenu}){
        return answares
     };
 
+
+    const handleLoad = async () => {
+        try {
+            let file = await LoadFile();
+
+            if (file && file.length >= 2) {
+                setRows(file[0]);
+                setKeys(file[1]);
+            }
+        } 
+        catch (err) {
+            console.error("Hiba:", err);
+        }
+    }
+    
     useEffect(() => {
-        betolt();
+        //betolt();
+        handleLoad()
         const handler = (e) => {
             if (e && e.detail) betolt(e.detail);
         };
