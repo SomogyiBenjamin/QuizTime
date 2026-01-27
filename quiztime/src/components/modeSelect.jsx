@@ -12,7 +12,7 @@ function modeSelect({setStudyMode, setMode}){
     return(
 
         <>
-            <div className="modecontainer fade-in">
+            <div className="modeContainer fade-in">
                 <h1>Select the Mode you want to Study with</h1>
                 <div className="mode" onClick={()=>{
                     setStudyMode(true)

@@ -34,6 +34,7 @@
     background-color: rgb(37, 20, 112);
     box-shadow: 0px 10px 20px 10px rgb(29, 21, 66);
     margin-top: 0px;
+
 }
 
 .form *{
@@ -129,4 +130,86 @@
     margin: 0;
     height: 35%;
     opacity: 70%;
+}
+
+/*Phones*/
+@media only screen and (max-width: 600px){
+
+    .form{
+        width: 80vw;
+    }
+
+    .logo{
+        width: 200px;
+    }
+
+    .file{
+        width: 50vw;
+    }
+
+    .login{
+        width: 40vw;
+    }
+}
+
+/*Larger phones */
+@media only screen and (min-width: 600px){
+
+  .form{
+        width: 70vw;
+    }
+
+    .logo{
+        width: 200px;
+    }
+
+    .file{
+        width: 50vw;
+    }
+
+    .login{
+        width: 40vw;
+    }
+
+}
+
+/*Tablets */
+
+@media only screen and (min-width: 768px){
+
+    .form{
+        width: 80vw;
+    }
+
+    .logo{
+        width: 300px;
+    }
+
+    .file{
+        width: 50vw;
+    }
+
+    .login{
+        width: 40vw;
+    }
+}
+
+/*Laptops / desktops */
+@media only screen and (min-width: 992px){
+
+    .form{
+        width: 40vw;
+    }
+
+    .logo{
+        width: 300px;
+    }
+
+    .file{
+        width: 25vw;
+    }
+
+    .login{
+        width: 20vw;
+    }
 }

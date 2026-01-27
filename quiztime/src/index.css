@@ -115,6 +115,8 @@ h1{
   animation: fadeIn 1s ease-out forwards;
 }
 
+
+
 .WiP span{
   visibility: hidden;
   display: flex;
@@ -126,9 +128,10 @@ h1{
   visibility: visible;
   background-color: rgb(16, 15, 15);
   z-index: 100;
+  font-size: 2rem;
+
   position: relative;
   left: -50%;
-  font-size: 2rem;
   text-align: center;
   border-radius: 14px;
   user-select: none;

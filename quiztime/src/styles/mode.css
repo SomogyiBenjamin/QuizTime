@@ -11,13 +11,6 @@
     }
 }
 
-.modeContainer{
-    display: flex;
-    flex-direction: row;
-    width: 100vw;
-    height: 100vh;
-    flex-wrap: wrap;
-}
 
 .mode{
     width: 49vw;
@@ -42,4 +35,3 @@
     border-width: 100%;
     animation: borderAnim 2s alternate infinite;
 }
-
