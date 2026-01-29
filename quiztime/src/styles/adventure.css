@@ -1,0 +1,49 @@
+
+.adventureContainer{
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+    width: 100vw;
+}
+
+
+.adventureContainer div{
+
+    border: 2px solid red;
+
+}
+
+
+.characterField{
+
+    height: 40vh;
+    width: 70vw;
+    max-width: 1300px;
+    background-image: url(../../public/bg2.jpg);
+    background-repeat: no-repeat;
+    background-size: cover;
+
+    
+}
+
+.questionField{
+    height: 30vh;
+    background-color: rgb(255, 255, 255);
+}
+
+
+.interface{
+    display: flex;
+    flex-direction: row;
+    height: 30vh;
+}
+
+.useables{
+    width: 20vw;
+    display: flex;
+}
+
+.answares{
+    height: 100%;
+    display: flex;
+}

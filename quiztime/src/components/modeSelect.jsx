@@ -1,4 +1,4 @@
-import "../styles/mode.css"
+import "../styles/adventure.css"
 import studyMode from "../../public/studyModeFinal.png"
 import adventureMode from "../../public/AdventureModeFinal.png"
 import { useEffect, useState, useRef } from "react";

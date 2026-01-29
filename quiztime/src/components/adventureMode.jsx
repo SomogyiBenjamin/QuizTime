@@ -41,7 +41,31 @@ function AdventureMode(){
 
 
 
-            Adventure Mode
+
+
+            <div className="characterField">
+
+
+                karakterek
+
+            </div>
+
+
+            <div className="questionField">
+                    Kérdés
+            </div>
+
+            <div className="interface">
+
+                <div className="useables">
+                    Itemek
+                </div>
+
+                <div className="answares">
+                    Válaszok
+                </div>
+
+            </div>
 
 
 
