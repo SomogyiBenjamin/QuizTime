@@ -1,10 +1,14 @@
 import { useEffect, useState, useRef } from "react";
-import { LoadFile } from "../Functions/Utils";
-
+import "../styles/adventure.css"
+import { LoadFile, randomQuestion } from "../Functions/Utils";
+import knight from "../../public/images/knightChar3.png"
+import knightAttack from "../../public/images/knightAttack2.png"
+import knightRun1 from "../../public/images/knightRun11.png"
+import monster from "../../public/images/monsterChar2.png"
 
 function AdventureMode(){
 
-    const [rows, setRows] = useState([]);
+    const [rows, setRows] = useState([])
     const [keys, setKeys] =useState([])
 
 
@@ -23,7 +27,7 @@ function AdventureMode(){
         catch (err) {
             console.error("Hiba:", err);
         }
-    }
+    };
 
 
     useEffect(()=>{
@@ -37,23 +41,23 @@ function AdventureMode(){
 
 
         <>
-            <div className="adventureContainer">
+            <div className="adventureContainer fade-in">
 
 
-
+                        <div className="questionField">
+                    Kérdés
+            </div>
 
 
             <div className="characterField">
 
 
-                karakterek
-
+                <img src={knight} alt="" className="character" id="knight"/>
+                <img src={monster} alt="" className="character" id="monster"/>
             </div>
 
 
-            <div className="questionField">
-                    Kérdés
-            </div>
+
 
             <div className="interface">
 
@@ -61,7 +65,7 @@ function AdventureMode(){
                     Itemek
                 </div>
 
-                <div className="answares">
+                <div className="adventureAnswares">
                     Válaszok
                 </div>
 

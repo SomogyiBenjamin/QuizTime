@@ -4,46 +4,97 @@
     flex-direction: column;
     height: 100vh;
     width: 100vw;
-}
-
-
-.adventureContainer div{
-
-    border: 2px solid red;
-
+    background-color: #01BAFB;
+    background-repeat: repeat-x;
+    color: black;
 }
 
 
 .characterField{
 
     height: 40vh;
-    width: 70vw;
-    max-width: 1300px;
-    background-image: url(../../public/bg2.jpg);
-    background-repeat: no-repeat;
-    background-size: cover;
-
+    width: 100vw;
+    background-image: url(../../public/images/backgroundAdventure.jpg);
+    background-size: contain;
+    background-repeat: repeat;
+    align-self: center;
+    display: flex;
+    justify-content: space-between;
     
 }
 
 .questionField{
     height: 30vh;
-    background-color: rgb(255, 255, 255);
+    width: 50vw;
+    align-self: center;
+    background-color: rgb(249, 241, 211);
+
+    border: 30px solid transparent;
+    border-image-source: url(../../public/images/woodFramPixelArt2.png);
+    border-image-slice: 100;
+    border-image-repeat: round;
+    padding: 0px;
+    background-clip:padding-box;
+    padding: 0px;
+    border-image-outset: 1px;
+
+    text-align: center;
+    align-content: center;
+    font-size: 2.3rem;
+    color: rgb(225, 143, 54);
 }
+
+
 
 
 .interface{
     display: flex;
     flex-direction: row;
     height: 30vh;
+    margin: 0px;
+    padding: 0px;
+    background-color: rgb(181, 167, 134);
+    padding: 0px;
+
 }
 
 .useables{
     width: 20vw;
     display: flex;
+
+    border: 40px solid transparent;
+    border-image-source: url(../../public/images/woodenFrame2.PNG);
+    border-image-slice: 140;
+    border-image-repeat: round;
 }
 
-.answares{
-    height: 100%;
+
+
+.adventureAnswares{
+    
+    width: 80%;
     display: flex;
+    border: 40px solid transparent;
+    border-image-source: url(../../public/images/woodenFrame2.PNG);
+    border-image-slice: 140;
+    border-image-repeat: round;
+}
+
+.character{
+    display: flex;
+    position: relative;
+    left: 0px;
+    height: 50%;
+    align-self: center;
+
+}
+
+
+#knight{
+    left: 400px;
+    z-index: 1;
+}
+
+#monster{
+    left: -400px;
 }

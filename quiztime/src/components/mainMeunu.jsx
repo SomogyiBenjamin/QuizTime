@@ -2,6 +2,12 @@ import React from "react";
 import { useEffect, useState, useRef } from "react";
 import MainPage from "./mainPage";
 import "../styles/menu.css"
+import uploadImg from "../../public/images/upload.PNG"
+import logo from "../../public/images/quizTimeLogo.PNG"
+
+
+
+
 
 function MainMenu({ inMenu, setMenu, mode, setMode }) {
   const [fileName,setFile]=useState("File not yet uploaded")
@@ -32,13 +38,13 @@ function MainMenu({ inMenu, setMenu, mode, setMode }) {
 
   return (
     <div className="menuContainer fade-in">
-      <img src="./QuizTimeLogo.PNG" alt="logo" className="logo"/>
+      <img src={logo} alt="logo" className="logo"/>
       <br/>
       <div className="form">
         <form>
             <div className="file">
               <span id="uploadText">Upload File</span><br/>
-              <img src="./upload.png" alt="" id="upload"/>
+              <img src={uploadImg} alt="" id="upload"/>
               <span id="fileName">{fileName}</span>
               <input type="file" className="file_upload" onChange={handleFileChange} accept=".csv"/>
             </div>

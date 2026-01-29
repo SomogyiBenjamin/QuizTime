@@ -82,7 +82,7 @@ body{
 
 
     background-color: rgb(2, 2, 34);
-    background-image: url(../../public/bg.png);
+    background-image: url(../../public/images/bg.png);
     background-size: 1000px;
     background-repeat:repeat;
     background-blend-mode: multiply;

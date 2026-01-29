@@ -1,7 +1,7 @@
 import "../styles/main.css"
 import { useEffect, useState, useRef } from "react";
 import Papa from 'papaparse';
-import foldButton from "../../public/foldButton.png"
+import foldButton from "../../public/images/foldButton.png"
 import {LoadFile} from "../Functions/Utils.js"
 function MainPage({setMenu}){
 
