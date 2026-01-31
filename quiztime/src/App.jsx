@@ -14,7 +14,7 @@ function App() {
       <Menu inMenu={inMenu} setMenu={setMenu} mode={modeMenu} setMode={setMode} />
       {(!inMenu && modeMenu==true) && <ModeMenu setStudyMode={setStudy} setMode={setMode}/>}
       {(!inMenu && !modeMenu && studyMode==true) && <Main setMenu={setMenu}/>}
-      {(!inMenu && !modeMenu && studyMode==false) && <AdventureMode/>}
+      {(!inMenu && !modeMenu && studyMode==false) && <AdventureMode setMenu={setMenu}/>}
     </>
   )
 }

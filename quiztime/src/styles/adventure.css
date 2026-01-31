@@ -35,7 +35,7 @@
     border-image-repeat: round;
     padding: 0px;
     background-clip:padding-box;
-    padding: 0px;
+    padding: 10px;
     border-image-outset: 1px;
 
     text-align: center;
